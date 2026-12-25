@@ -211,6 +211,10 @@ export function RingDiagram({
               onMouseLeave={() => onHoverSeat(null)}
               className="cursor-pointer"
             >
+              <title>
+                Seat {s.seat}: {(s.winProb * 100).toFixed(2)}% chance to win; {s.relVsUniformPct >= 0 ? "+" : ""}
+                {s.relVsUniformPct.toFixed(2)}% versus equal-share expectation.
+              </title>
               <circle
                 cx={x}
                 cy={y}
@@ -252,16 +256,16 @@ export function RingDiagram({
       </svg>
 
       <div className="w-full flex items-center justify-center gap-3 text-[10.5px] text-[#526075] mt-1">
-        <span className="flex items-center gap-1">
+        <span title="Lowest observed win probability" className="flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-[#C84B31]" /> Trough
         </span>
-        <span className="flex items-center gap-1">
+        <span title="Below the equal-share probability 1/N" className="flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-[#8FA1B8]" /> Below 1/N
         </span>
-        <span className="flex items-center gap-1">
+        <span title="Above the equal-share probability 1/N" className="flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-[#148F8D]" /> Above 1/N
         </span>
-        <span className="flex items-center gap-1">
+        <span title="Highest observed win probability" className="flex items-center gap-1">
           <span className="w-2.5 h-2.5 rounded-full bg-[#0B6E6D]" /> Peak
         </span>
       </div>

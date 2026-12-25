@@ -310,9 +310,9 @@ export function StateTrajectoryPanel({
           </h3>
           <p className="text-xs text-[#526075] mt-0.5">
             Fundamental-matrix expected visits{" "}
-            <span className="font-mono">N = (I − Q)⁻¹</span> in{" "}
+            <span title="The expected number of times the game visits each temporary state before someone wins." className="font-mono underline decoration-dotted">N = (I − Q)⁻¹</span> in{" "}
             <span className="font-mono">(k, m)</span> state space with live single-game replay and
-            winner coin absorption <span className="font-mono">B = (I − Q)⁻¹R</span>
+            winner coin absorption <span title="The probability distribution for how many coins the winner holds when the game ends." className="font-mono underline decoration-dotted">B = (I − Q)⁻¹R</span>
           </p>
         </div>
 
@@ -358,11 +358,12 @@ export function StateTrajectoryPanel({
               <div className="font-mono text-[#1B365D]">
                 {hoverCell ? (
                   <span>
-                    (k={hoverCell.k}, m={hoverCell.m}) · visits={hoverCell.occ.toFixed(3)} ·
-                    rem={hoverCell.remTurns.toFixed(1)}t
+                    <span title="k is the total coins still in play; m is the number of players who currently hold at least one coin.">
+                      k={hoverCell.k}, m={hoverCell.m}
+                    </span>{" "}· visits={hoverCell.occ.toFixed(3)} · rem={hoverCell.remTurns.toFixed(1)}t
                   </span>
                 ) : (
-                  <span className="text-[#64748B]">Hover grid for N_(k,m) & remaining turns</span>
+                  <span className="text-[#64748B]">Hover grid: expected visits and rolls left</span>
                 )}
               </div>
             </div>
@@ -514,7 +515,10 @@ export function StateTrajectoryPanel({
                     if (!active || !payload?.length) return null;
                     return (
                       <div className="bg-[#141C2B] text-white text-xs rounded-lg px-3 py-2 shadow-lg font-mono space-y-1">
-                        <div className="font-bold text-[#93C5FD]">Final stack: {label}</div>
+                          <div className="font-bold text-[#93C5FD]">Final stack: {label}</div>
+                          <div className="text-[#CBD5E1] font-sans max-w-[240px]">
+                            Chance that the last remaining player holds this many coins.
+                          </div>
                         {payload.map((entry) => (
                           <div key={entry.dataKey as string} className="flex justify-between gap-4">
                             <span style={{ color: entry.color }}>{entry.name}:</span>

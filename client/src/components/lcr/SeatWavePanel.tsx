@@ -72,13 +72,13 @@ export function SeatWavePanel({ config, simBundle }: SeatWavePanelProps) {
 
         {ek && (
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-            <span className="px-2.5 py-1 rounded-md bg-[#F1F5FA] border border-[#DDE2EC] text-[#1B365D]">
-              χ² = {ek.chiSquareStat.toFixed(1)} (p {formatPValue(ek.chiSquarePValue)})
-            </span>
-            <span className="px-2.5 py-1 rounded-md bg-[#E6F4F1] border border-[#0E7C7B]/30 text-[#0A5C5B] font-semibold">
+              <span title="A fairness check: smaller p-values mean the seat-to-seat differences are unlikely to be random noise." className="px-2.5 py-1 rounded-md bg-[#F1F5FA] border border-[#DDE2EC] text-[#1B365D]">
+                χ² = {ek.chiSquareStat.toFixed(1)} (p {formatPValue(ek.chiSquarePValue)})
+              </span>
+            <span title="The seat with the highest observed chance of winning in the simulation." className="px-2.5 py-1 rounded-md bg-[#E6F4F1] border border-[#0E7C7B]/30 text-[#0A5C5B] font-semibold">
               Peak: Seat {ek.maxSeat.seat} ({(ek.maxSeat.winProb * 100).toFixed(2)}%)
             </span>
-            <span className="px-2.5 py-1 rounded-md bg-[#FDF2EF] border border-[#C84B31]/30 text-[#A83820] font-semibold">
+            <span title="The seat with the lowest observed chance of winning in the simulation." className="px-2.5 py-1 rounded-md bg-[#FDF2EF] border border-[#C84B31]/30 text-[#A83820] font-semibold">
               Trough: Seat {ek.minSeat.seat} ({(ek.minSeat.winProb * 100).toFixed(2)}%)
             </span>
           </div>
@@ -137,6 +137,9 @@ export function SeatWavePanel({ config, simBundle }: SeatWavePanelProps) {
                       return (
                         <div className="bg-[#141C2B] text-white text-xs rounded-lg px-3 py-2 shadow-lg font-mono space-y-1">
                           <div className="font-bold text-[#93C5FD]">Seat {d.seat}</div>
+                          <div className="text-[#CBD5E1] font-sans max-w-[240px]">
+                            This seat&apos;s estimated chance of being the final winner.
+                          </div>
                           <div>Win Prob: {d.winPct.toFixed(3)}%</div>
                           <div className="text-[#CBD5E1]">
                             95% CI: [{d.ciLow.toFixed(3)}%, {d.ciHigh.toFixed(3)}%]
@@ -148,6 +151,9 @@ export function SeatWavePanel({ config, simBundle }: SeatWavePanelProps) {
                           >
                             vs Fair Share: {d.relPct >= 0 ? "+" : ""}
                             {d.relPct.toFixed(2)}%
+                          </div>
+                          <div className="text-[#94A3B8] font-sans">
+                            Fair share means every seat would win equally: {uniformPct.toFixed(2)}%.
                           </div>
                           <div className="text-[#94A3B8]">
                             Wins: {d.wins.toLocaleString()} / {ek.nGames.toLocaleString()}

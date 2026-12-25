@@ -119,10 +119,13 @@ export function ValidationPanel({
                     if (!active || !payload?.length) return null;
                     const row = payload[0].payload;
                     return (
-                      <div className="bg-[#141C2B] text-white text-xs rounded-lg px-3 py-2 shadow-lg font-mono space-y-1">
-                        <div className="font-bold text-[#93C5FD]">
-                          N = {label} players (C = {Number(label) * config.coinsPerPlayer} coins)
-                        </div>
+                        <div className="bg-[#141C2B] text-white text-xs rounded-lg px-3 py-2 shadow-lg font-mono space-y-1">
+                          <div className="font-bold text-[#93C5FD]">
+                            N = {label} players (C = {Number(label) * config.coinsPerPlayer} coins)
+                          </div>
+                          <div className="text-[#CBD5E1] font-sans max-w-[250px]">
+                            This compares the huge player-by-player state space with the smaller compressed model.
+                          </div>
                         <div className="text-[#FCA5A5]">
                           Exact micro-states: ~10^{row.logExact}
                         </div>
@@ -189,11 +192,11 @@ export function ValidationPanel({
             <thead>
               <tr className="border-b border-[#DDE2EC] text-[#526075] text-left">
                 <th className="py-1.5 pr-2 font-mono">N</th>
-                <th className="py-1.5 px-2 font-mono text-right">Exact States</th>
-                <th className="py-1.5 px-2 font-mono text-right">Lumped</th>
-                <th className="py-1.5 px-2 font-mono text-right">Exact E[T]</th>
-                <th className="py-1.5 px-2 font-mono text-right">Analyt-MN</th>
-                <th className="py-1.5 pl-2 font-mono text-right">Emp Lumped</th>
+                <th title="All player-by-player coin configurations across every transient layer." className="py-1.5 px-2 font-mono text-right">Exact States</th>
+                <th title="Compressed states identified only by total coins remaining and active-player count." className="py-1.5 px-2 font-mono text-right">Lumped</th>
+                <th title="Exact average game length from the full micro-state solver." className="py-1.5 px-2 font-mono text-right">Exact E[T]</th>
+                <th title="Analytical expected length using the multinomial closure." className="py-1.5 px-2 font-mono text-right">Analyt-MN</th>
+                <th title="Expected length estimated from simulated transitions between compressed states." className="py-1.5 pl-2 font-mono text-right">Emp Lumped</th>
               </tr>
             </thead>
             <tbody className="font-mono divide-y divide-[#EEF2F7]">
@@ -254,11 +257,11 @@ export function ValidationPanel({
           <thead>
             <tr className="border-b border-[#DDE2EC] text-[#526075] text-left">
               <th className="py-1.5 pr-2 font-mono">Coins k</th>
-              <th className="py-1.5 px-2 font-mono text-right">Symmetric States</th>
-              <th className="py-1.5 px-2 font-mono text-right">Full (state, turn)</th>
-              <th className="py-1.5 px-2 font-mono text-right">Adjacent Singles E[T]</th>
-              <th className="py-1.5 px-2 font-mono text-right">Evenly Spread E[T]</th>
-              <th className="py-1.5 pl-2 font-mono text-right">Spacing Premium</th>
+              <th title="Unique rotationally equivalent endgame arrangements." className="py-1.5 px-2 font-mono text-right">Symmetric States</th>
+              <th title="Arrangements expanded by whose turn it is." className="py-1.5 px-2 font-mono text-right">Full (state, turn)</th>
+              <th title="Average rolls left when the remaining coins are next to one another." className="py-1.5 px-2 font-mono text-right">Adjacent Singles E[T]</th>
+              <th title="Average rolls left when the remaining coins are spread around the table." className="py-1.5 px-2 font-mono text-right">Evenly Spread E[T]</th>
+              <th title="How much longer the evenly spread arrangement takes than adjacent coins." className="py-1.5 pl-2 font-mono text-right">Spacing Premium</th>
             </tr>
           </thead>
           <tbody className="font-mono divide-y divide-[#EEF2F7]">

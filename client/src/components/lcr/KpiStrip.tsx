@@ -52,7 +52,7 @@ export function KpiStrip({
     >
       {/* 1. Expected Active Turns */}
       <div className="bg-white border border-[#DDE2EC] rounded-xl p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(27,54,93,0.03)]">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
+        <div title="Average number of active player rolls until one player has all the coins." className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
           E[Active Turns]
         </div>
         <div className="mt-1.5 flex items-baseline gap-1.5">
@@ -82,7 +82,7 @@ export function KpiStrip({
 
       {/* 2. SD & 90% Interval */}
       <div className="bg-white border border-[#DDE2EC] rounded-xl p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(27,54,93,0.03)]">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
+        <div title="Standard deviation shows how much game lengths typically vary around the average; the bracket is the central 90% of simulated games." className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
           SD & 90% Interval
         </div>
         <div className="mt-1.5 flex items-baseline gap-1.5">
@@ -98,7 +98,7 @@ export function KpiStrip({
 
       {/* 3. Expected Full Rounds */}
       <div className="bg-white border border-[#DDE2EC] rounded-xl p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(27,54,93,0.03)]">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
+        <div title="A round gives each player one turn, while a seat turn is one individual player's roll." className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
           Expected Rounds
         </div>
         <div className="mt-1.5 flex items-baseline gap-1.5">
@@ -118,7 +118,7 @@ export function KpiStrip({
 
       {/* 4. Winner's Final Coins */}
       <div className="bg-white border border-[#DDE2EC] rounded-xl p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(27,54,93,0.03)]">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
+        <div title="The percentage of games where the winner ends with exactly one coin." className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
           1-Coin Finish Rate
         </div>
         <div className="mt-1.5 flex items-baseline gap-1">
@@ -133,7 +133,7 @@ export function KpiStrip({
 
       {/* 5. Seat Wave Spread */}
       <div className="bg-white border border-[#DDE2EC] rounded-xl p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(27,54,93,0.03)]">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
+        <div title="Difference between the most advantaged and least advantaged seats, measured relative to an equal-share table." className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
           Seat Wave Spread
         </div>
         <div className="mt-1.5 flex items-baseline gap-1">
@@ -148,7 +148,7 @@ export function KpiStrip({
 
       {/* 6. State Compression */}
       <div className="bg-white border border-[#DDE2EC] rounded-xl p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(27,54,93,0.03)]">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
+        <div title="The compressed model groups games by total coins remaining and number of active players instead of tracking every player's coin count." className="text-[11px] font-semibold uppercase tracking-wider text-[#526075]">
           Lumped Chain Size
         </div>
         <div className="mt-1.5 flex items-baseline gap-1.5">

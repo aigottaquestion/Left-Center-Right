@@ -167,6 +167,9 @@ export function GameLengthPanel({ config, analytical, simBundle }: GameLengthPan
                       return (
                         <div className="bg-[#141C2B] text-white text-xs rounded-lg px-3 py-2 shadow-lg font-mono space-y-1">
                           <div className="font-bold text-[#93C5FD]">Active Turn t = {label}</div>
+                          <div className="text-[#CBD5E1] font-sans max-w-[230px]">
+                            How likely is the game to finish on exactly this roll.
+                          </div>
                           {payload.map((entry) => (
                             <div key={entry.dataKey as string} className="flex justify-between gap-4">
                               <span style={{ color: entry.color }}>{entry.name}:</span>
@@ -258,6 +261,9 @@ export function GameLengthPanel({ config, analytical, simBundle }: GameLengthPan
                       return (
                         <div className="bg-[#141C2B] text-white text-xs rounded-lg px-3 py-2 shadow-lg font-mono space-y-1">
                           <div className="font-bold text-[#93C5FD]">Turn t ≤ {label}</div>
+                          <div className="text-[#CBD5E1] font-sans max-w-[230px]">
+                            Chance the game has already finished by this roll.
+                          </div>
                           {payload.map((entry) => (
                             <div key={entry.dataKey as string} className="flex justify-between gap-4">
                               <span style={{ color: entry.color }}>{entry.name}:</span>
@@ -334,14 +340,14 @@ export function GameLengthPanel({ config, analytical, simBundle }: GameLengthPan
           <thead>
             <tr className="border-b border-[#E2E8F0] text-[#526075] text-left">
               <th className="py-1.5 pr-3 font-semibold">Model</th>
-              <th className="py-1.5 px-2 font-mono text-right">Mean</th>
-              <th className="py-1.5 px-2 font-mono text-right">SD</th>
-              <th className="py-1.5 px-2 font-mono text-right">P05</th>
-              <th className="py-1.5 px-2 font-mono text-right">P25</th>
-              <th className="py-1.5 px-2 font-mono text-right">Median</th>
-              <th className="py-1.5 px-2 font-mono text-right">P75</th>
-              <th className="py-1.5 px-2 font-mono text-right">P95</th>
-              <th className="py-1.5 pl-2 font-mono text-right">P99</th>
+              <th title="Average number of active rolls until one player wins" className="py-1.5 px-2 font-mono text-right">Mean</th>
+              <th title="Typical spread around the average game length" className="py-1.5 px-2 font-mono text-right">SD</th>
+              <th title="5% of games finish at or before this roll" className="py-1.5 px-2 font-mono text-right">P05</th>
+              <th title="25% of games finish at or before this roll" className="py-1.5 px-2 font-mono text-right">P25</th>
+              <th title="Half of games finish at or before this roll" className="py-1.5 px-2 font-mono text-right">Median</th>
+              <th title="75% of games finish at or before this roll" className="py-1.5 px-2 font-mono text-right">P75</th>
+              <th title="95% of games finish at or before this roll" className="py-1.5 px-2 font-mono text-right">P95</th>
+              <th title="99% of games finish at or before this roll" className="py-1.5 pl-2 font-mono text-right">P99</th>
             </tr>
           </thead>
           <tbody className="font-mono divide-y divide-[#F1F5F9]">
