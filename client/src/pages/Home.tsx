@@ -124,6 +124,7 @@ export default function Home() {
     config.maxRolls,
     config.numSimulations,
     config.seed,
+    config.occupancyModel,
   ]);
 
   const handleConfigChange = useCallback((patch: Partial<LCRConfig>) => {
@@ -155,7 +156,10 @@ export default function Home() {
     simBundle &&
     simBundle.config.numPlayers === config.numPlayers &&
     simBundle.config.coinsPerPlayer === config.coinsPerPlayer &&
-    simBundle.config.maxRolls === config.maxRolls
+    simBundle.config.maxRolls === config.maxRolls &&
+    simBundle.config.numSimulations === config.numSimulations &&
+    simBundle.config.seed === config.seed &&
+    simBundle.config.occupancyModel === config.occupancyModel
       ? simBundle
       : null;
 
